@@ -136,6 +136,97 @@ ferreteria/
 - **Base de datos**: SQLite (desarrollo), PostgreSQL (producción recomendada)
 - **Idioma**: Español (México)
 
-## Soporte
+## 🚀 Despliegue en Producción
 
-Para dudas o problemas, contactar al desarrollador o revisar la documentación de Django.# ferreteria
+### Despliegue Rápido en Render
+
+1. **Clonar el repositorio**:
+   ```bash
+   git clone https://github.com/Edgar1987-byte/ferreteria-django.git
+   cd ferreteria-django
+   ```
+
+2. **Configurar localmente** (opcional):
+   ```bash
+   chmod +x setup.sh
+   ./setup.sh
+   ```
+
+3. **Seguir la guía**: Ver `INSTRUCCIONES.md` para despliegue paso a paso
+
+### Variables de Entorno Requeridas (Producción)
+
+```env
+SECRET_KEY=tu-secret-key-segura
+DEBUG=False
+ALLOWED_HOSTS=.render.com,tu-dominio.com
+DATABASE_URL=postgresql://user:pass@host:port/db
+```
+
+### URLs del Sistema Desplegado
+
+- **Aplicación**: `https://ferreteria-django.onrender.com`
+- **Admin Panel**: `https://ferreteria-django.onrender.com/admin`
+- **API Productos**: `https://ferreteria-django.onrender.com/productos`
+
+## 📊 Datos de Demostración
+
+El sistema incluye un script para cargar datos de ejemplo:
+
+```bash
+python poblar_datos.py
+```
+
+**Datos incluidos**:
+- 7 categorías de productos
+- 5 proveedores configurados
+- 10 productos de muestra
+- 5 clientes (particulares y empresas)
+- Inventario con stock configurado
+
+## 🔧 Comandos Útiles
+
+```bash
+# Instalación completa
+./setup.sh
+
+# Servidor de desarrollo
+python manage.py runserver
+
+# Migraciones
+python manage.py makemigrations
+python manage.py migrate
+
+# Cargar datos de ejemplo
+python poblar_datos.py
+
+# Crear superusuario
+python manage.py createsuperuser
+
+# Recolectar archivos estáticos
+python manage.py collectstatic
+```
+
+## 📝 Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Por favor:
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/NuevaFuncionalidad`)
+3. Commit tus cambios (`git commit -m 'Agregar nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/NuevaFuncionalidad`)
+5. Abre un Pull Request
+
+## 📞 Soporte
+
+- **GitHub Issues**: Para reportar bugs o solicitar funcionalidades
+- **Documentación**: Ver archivos `INSTRUCCIONES.md` y `DEPLOY.md`
+- **Email**: Para consultas directas
+
+---
+
+⭐ **¡No olvides dar una estrella al repositorio si te fue útil!** ⭐
