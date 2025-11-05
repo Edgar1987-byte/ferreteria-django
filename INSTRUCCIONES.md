@@ -19,8 +19,8 @@
 1. **Ve a GitHub.com** → Haz login con tu cuenta `Edgar1987-byte`
 2. **Click en "New repository"** (botón verde)
 3. **Configuración del repositorio:**
-   - Repository name: `sistema-ferreteria`
-   - Description: `Sistema completo de gestión para ferretería con Django`
+   - Repository name: `ferreteria-django`
+   - Description: `Sistema completo de gestión para ferretería desarrollado con Django`
    - ✅ Public (recomendado)
    - ❌ NO marques "Add a README file" (ya tenemos uno)
    - ❌ NO agregues .gitignore (ya tenemos uno)
@@ -41,17 +41,17 @@ git status
 git push -u origin main
 ```
 
-**¡Listo!** Tu código ya estará en GitHub: `https://github.com/Edgar1987-byte/sistema-ferreteria`
+**¡Listo!** Tu código ya estará en GitHub: `https://github.com/Edgar1987-byte/ferreteria-django`
 
 ### PASO 3: Desplegar en Render (5 minutos)
 
 1. **Ve a [Render.com](https://render.com)** → Regístrate/Login
 2. **Click "New +"** → **"Web Service"**
-3. **Connect GitHub** → Selecciona tu repositorio `sistema-ferreteria`
+3. **Connect GitHub** → Selecciona tu repositorio `ferreteria-django`
 4. **Configuración:**
 
 ```
-Name: sistema-ferreteria
+Name: ferreteria-django
 Environment: Python 3
 Region: Ohio (US East)
 Branch: main
@@ -105,9 +105,9 @@ DATABASE_URL = [pegar la URL copiada]
 ## 🎉 ¡SISTEMA EN VIVO!
 
 ### URLs de tu aplicación:
-- **App principal**: `https://sistema-ferreteria.onrender.com`
-- **Panel admin**: `https://sistema-ferreteria.onrender.com/admin`
-- **Productos**: `https://sistema-ferreteria.onrender.com/productos`
+- **App principal**: `https://ferreteria-django.onrender.com`
+- **Panel admin**: `https://ferreteria-django.onrender.com/admin`
+- **Productos**: `https://ferreteria-django.onrender.com/productos`
 
 ### Credenciales de acceso:
 - **Usuario admin**: El que creaste en el shell
