@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }} - Ferretería{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'productos:lista' %}">Productos</a></li>
+                <li class="breadcrumb-item active">{{ producto.nombre }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-box"></i> {{ producto.nombre }}</h2>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <th>Código:</th>
+                                <td>{{ producto.codigo }}</td>
+                            </tr>
+                            <tr>
+                                <th>Categoría:</th>
+                                <td>
+                                    <a href="{% url 'productos:categoria' producto.categoria.id %}" class="badge bg-primary">
+                                        {{ producto.categoria.nombre }}
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Proveedor:</th>
+                                <td>{{ producto.proveedor.nombre }}</td>
+                            </tr>
+                            <tr>
+                                <th>Precio:</th>
+                                <td><span class="h4 text-success">${{ producto.precio_venta }}</span></td>
+                            </tr>
+                            <tr>
+                                <th>Stock Mínimo:</th>
+                                <td>{{ producto.stock_minimo }} unidades</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        {% if inventario %}
+                        <div class="card bg-light">
+                            <div class="card-header">
+                                <h6><i class="fas fa-warehouse"></i> Información de Inventario</h6>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-borderless table-sm">
+                                    <tr>
+                                        <th>Stock Actual:</th>
+                                        <td>
+                                            <span class="badge {% if inventario.necesita_restock %}bg-danger{% else %}bg-success{% endif %}">
+                                                {{ inventario.stock_actual }} unidades
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Ubicación:</th>
+                                        <td>{{ inventario.ubicacion|default:"No especificada" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Última Actualización:</th>
+                                        <td>{{ inventario.fecha_actualizacion|date:"d/m/Y H:i" }}</td>
+                                    </tr>
+                                </table>
+                                {% if inventario.necesita_restock %}
+                                <div class="alert alert-warning alert-sm mb-0">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <strong>¡Atención!</strong> El stock está por debajo del mínimo requerido.
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            No hay información de inventario disponible para este producto.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {% if producto.descripcion %}
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <h5>Descripción</h5>
+                        <p>{{ producto.descripcion }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-tools"></i> Acciones</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'admin:productos_producto_change' producto.id %}" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Editar Producto
+                    </a>
+                    {% if inventario %}
+                    <a href="{% url 'admin:inventario_inventario_change' inventario.id %}" class="btn btn-warning">
+                        <i class="fas fa-warehouse"></i> Gestionar Inventario
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'admin:ventas_venta_add' %}" class="btn btn-success">
+                        <i class="fas fa-shopping-cart"></i> Nueva Venta
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6><i class="fas fa-info-circle"></i> Información del Proveedor</h6>
+            </div>
+            <div class="card-body">
+                <p><strong>{{ producto.proveedor.nombre }}</strong></p>
+                {% if producto.proveedor.contacto %}
+                <p><i class="fas fa-user"></i> {{ producto.proveedor.contacto }}</p>
+                {% endif %}
+                {% if producto.proveedor.telefono %}
+                <p><i class="fas fa-phone"></i> {{ producto.proveedor.telefono }}</p>
+                {% endif %}
+                {% if producto.proveedor.email %}
+                <p><i class="fas fa-envelope"></i> {{ producto.proveedor.email }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <a href="{% url 'productos:lista' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Volver al Catálogo
+        </a>
+    </div>
+</div>
+{% endblock %}

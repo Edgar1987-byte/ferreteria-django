@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ categoria.nombre }} - Ferretería{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'productos:lista' %}">Productos</a></li>
+                <li class="breadcrumb-item active">{{ categoria.nombre }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1><i class="fas fa-tag text-primary"></i> {{ categoria.nombre }}</h1>
+                {% if categoria.descripcion %}
+                <p class="text-muted">{{ categoria.descripcion }}</p>
+                {% endif %}
+            </div>
+            <a href="{% url 'productos:lista' %}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Ver Todos los Productos
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% for producto in productos %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ producto.nombre }}</h5>
+                <p class="card-text">
+                    <strong>Código:</strong> {{ producto.codigo }}<br>
+                    <strong>Proveedor:</strong> {{ producto.proveedor.nombre }}
+                </p>
+                <p class="card-text">{{ producto.descripcion|truncatewords:15 }}</p>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="h5 text-primary mb-0">${{ producto.precio_venta }}</span>
+                    <a href="{% url 'productos:detalle' producto.id %}" class="btn btn-primary btn-sm">
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <h4><i class="fas fa-box-open"></i></h4>
+            <p>No hay productos disponibles en la categoría <strong>{{ categoria.nombre }}</strong>.</p>
+            <a href="{% url 'admin:productos_producto_add' %}" class="btn btn-primary">
+                Agregar Producto a esta Categoría
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if productos %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h6><i class="fas fa-info-circle"></i> Resumen de la Categoría</h6>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h4 class="text-primary">{{ productos.count }}</h4>
+                            <small class="text-muted">Producto{{ productos.count|pluralize }}</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h4 class="text-success">${{ productos|length|add:"0"|floatformat:2 }}</h4>
+                            <small class="text-muted">Precio Promedio</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <small class="text-muted">
+                            <strong>Proveedores en esta categoría:</strong><br>
+                            {% for producto in productos %}
+                                {% if forloop.first or producto.proveedor.nombre not in proveedor_list %}
+                                    {{ producto.proveedor.nombre }}{% if not forloop.last %}, {% endif %}
+                                {% endif %}
+                            {% endfor %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
