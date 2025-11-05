@@ -138,4 +138,4 @@ ferreteria/
 
 ## Soporte
 
-Para dudas o problemas, contactar al desarrollador o revisar la documentación de Django.
+Para dudas o problemas, contactar al desarrollador o revisar la documentación de Django.# ferreteria
