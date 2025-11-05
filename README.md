@@ -230,4 +230,3 @@ Las contribuciones son bienvenidas. Por favor:
 ---
 
 ⭐ **¡No olvides dar una estrella al repositorio si te fue útil!** ⭐
-# ferreteriaed
